@@ -1,0 +1,12 @@
+<table class="diff chroma">
+<colgroup><col class="n"><col class="c"><col class="n"><col class="c"></colgroup>
+<thead><tr>
+  <th colspan="2" class="old">{{.OldLabel}}</th>
+  <th colspan="2" class="new">{{.NewLabel}}</th>
+</tr></thead>
+<tbody>
+{{- range .Rows}}
+<tr class="{{.Kind}}"><td class="n o">{{if .OldNum}}{{.OldNum}}{{end}}</td><td class="old code{{if not .OldNum}} fill{{end}}">{{.Old}}</td><td class="n n2">{{if .NewNum}}{{.NewNum}}{{end}}</td><td class="new code{{if not .NewNum}} fill{{end}}">{{.New}}</td></tr>
+{{- end}}
+</tbody>
+</table>

@@ -1,0 +1,16 @@
+{{if .Entries}}
+<table class="listing">
+<tbody>
+{{- range .Entries}}
+<tr>
+  <td class="c-badge">{{if .Badge}}<span class="badge {{.BadgeKind}}" title="{{.BadgeLabel}}">{{.Badge}}</span>{{end}}</td>
+  <td>{{if .Gone}}<span class="gone">{{.Name}}</span> <a href="{{.URL}}">(diff)</a>{{else}}<a href="{{.URL}}">{{.Name}}</a>{{end}}</td>
+  <td class="c-size">{{.Size}}</td>
+</tr>
+{{- end}}
+</tbody>
+</table>
+{{else}}
+<p class="empty">{{.Empty}}</p>
+{{end}}
+{{if .Readme}}<div class="readme md">{{.Readme}}</div>{{end}}

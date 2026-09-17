@@ -1,0 +1,15 @@
+{{define "treelist"}}
+<ul class="tree">
+{{- range .}}
+  <li class="{{if .IsDir}}dir{{else}}file{{end}}{{if .Open}} open{{end}}{{if .Current}} current{{end}}" data-path="{{.Rel}}">
+    <div class="node">
+      {{- if .IsDir}}<button class="twisty" type="button" aria-expanded="{{if .Open}}true{{else}}false{{end}}" aria-label="Expand {{.Name}}"></button>
+      {{- else}}<span class="twisty gap"></span>{{end}}
+      <a class="tname" href="{{.URL}}">{{.Name}}</a>
+      {{- if .Badge}}<span class="badge {{.BadgeKind}}" title="{{.BadgeLabel}}">{{.Badge}}</span>{{end}}
+    </div>
+    {{- if .IsDir}}<div class="kids">{{if .Open}}{{template "treelist" .Children}}{{end}}</div>{{end}}
+  </li>
+{{- end}}
+</ul>
+{{end}}

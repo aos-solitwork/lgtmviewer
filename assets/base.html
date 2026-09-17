@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"{{if .Theme.Attr}} data-theme="{{.Theme.Attr}}"{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="{{.AssetPrefix}}/app.css">
+<link id="syntax-css" rel="stylesheet" href="{{.Theme.SyntaxHref}}">
+<script>try{var c=document.documentElement.classList;if(localStorage.getItem("rsrv.sidebar")==="0")c.add("sb-collapsed");if(localStorage.getItem("rsrv.auto")==="1")c.add("live-on")}catch(e){}</script>
+</head>
+<body>
+<header class="bar">
+  <button id="sidebar-toggle" class="iconbtn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">&#9776;</button>
+  <nav class="crumbs">
+    <span class="crumbpath">{{range .Crumbs}}<a href="{{.URL}}">{{.Name}}</a><span class="sep">/</span>{{end}}</span>
+    <strong>{{.Leaf}}</strong>
+    {{- if .Badge}}<span class="badge {{.BadgeKind}}" title="{{.BadgeLabel}}">{{.Badge}}</span>{{end}}
+  </nav>
+  <div class="tools">
+    {{- if .Views}}
+    <span class="tabs">
+      {{- range .Views}}
+      {{- if .Disabled}}<span class="tab off" title="{{.Title}}">{{.Name}}</span>
+      {{- else}}<a class="tab{{if .Active}} active{{end}}" href="{{.URL}}">{{.Name}}</a>{{end}}
+      {{- end -}}
+    </span>
+    {{- end}}
+    {{- if .Git}}
+    <a class="toggle{{if .ChangedOnly}} on{{end}}" href="{{.ToggleURL}}"
+       title="Show only files that differ from HEAD">changed only</a>
+    {{- end}}
+    <span id="refresh" class="refresh" data-path="{{.Refresh.Path}}"
+          data-stamp="{{.Refresh.Stamp}}" data-every="{{.Refresh.Every}}">
+      <button type="button" data-act="reload" title="Reload">&#8635;</button>
+      {{- if .Refresh.Every}}<button type="button" data-act="auto" aria-pressed="false"
+              title="Reload automatically when files change">auto</button>{{end}}
+    </span>
+    <span class="appearance">
+      <button id="theme-btn" class="iconbtn" type="button" title="Appearance"
+              aria-expanded="false" aria-controls="theme-panel">&#9681;</button>
+      <div id="theme-panel" class="tpanel" hidden
+           data-mode="{{.Theme.Mode}}" data-light="{{.Theme.Light}}" data-dark="{{.Theme.Dark}}"></div>
+    </span>
+  </div>
+</header>
+<div class="shell">
+  <aside id="sidebar" class="sidebar">{{template "treelist" .Tree}}</aside>
+  <main class="{{.BodyClass}}">
+{{.Body}}
+  </main>
+</div>
+<script src="{{.AssetPrefix}}/app.js" defer></script>
+</body>
+</html>
